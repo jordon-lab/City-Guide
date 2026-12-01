@@ -380,3 +380,656 @@
 
 </body>
 </html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>City Guide | Explore Tamil Nadu</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #fffaf2;
+    color: #252044;
+}
+
+/* NAVIGATION */
+
+nav {
+    background: #36206d;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav h2 {
+    letter-spacing: 2px;
+}
+
+nav span {
+    color: #ffd166;
+}
+
+/* WELCOME PAGE */
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    padding: 8%;
+    color: white;
+    background:
+      linear-gradient(90deg, #36206de8, #6946bd99),
+      url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=85");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 8vw, 75px);
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: #ffd166;
+}
+
+.hero p {
+    font-size: 19px;
+    line-height: 1.7;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 30px;
+    padding: 15px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 25px;
+}
+
+.explore-btn {
+    background: #ffd166;
+    color: #36206d;
+}
+
+/* SECTION */
+
+.section {
+    padding: 75px 7%;
+    text-align: center;
+}
+
+.section h2 {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.section-intro {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+/* CITY CARDS */
+
+.city-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.city-card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #00000015;
+    transition: 0.3s;
+}
+
+.city-card:hover {
+    transform: translateY(-9px);
+}
+
+.city-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.city-info {
+    padding: 22px;
+}
+
+.city-info h3 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.city-info p {
+    color: #64748b;
+    line-height: 1.5;
+}
+
+.city-card button {
+    background: #7257e8;
+    color: white;
+    margin-top: 18px;
+}
+
+/* TOURIST PLACES */
+
+#places {
+    display: none;
+    background: #f3f0ff;
+}
+
+.place-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.place-card {
+    background: white;
+    border-radius: 17px;
+    overflow: hidden;
+    text-align: left;
+    box-shadow: 0 5px 20px #00000012;
+    transition: 0.3s;
+}
+
+.place-card:hover {
+    transform: translateY(-6px);
+}
+
+.place-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.place-info {
+    padding: 20px;
+}
+
+.place-info h3 {
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.place-info p {
+    color: #64748b;
+    line-height: 1.6;
+    min-height: 50px;
+}
+
+.direction-btn {
+    display: inline-block;
+    background: #7257e8;
+    color: white;
+    text-decoration: none;
+    padding: 12px 17px;
+    border-radius: 9px;
+    margin-top: 17px;
+    font-weight: bold;
+}
+
+.direction-btn:hover {
+    background: #5039c5;
+}
+
+.back-btn {
+    background: #ff9b54;
+    color: white;
+    margin-top: 20px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #211b3b;
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+footer a {
+    color: #ffd166;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width: 850px) {
+    .city-container,
+    .place-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    .city-container,
+    .place-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 75vh;
+    }
+
+    .section {
+        padding: 55px 6%;
+    }
+
+    .section h2 {
+        font-size: 29px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <h2>CITY<span>GUIDE</span> ✦</h2>
+    <p>Discover Tamil Nadu</p>
+</nav>
+
+<!-- WELCOME PAGE -->
+
+<section class="hero" id="welcome">
+    <div class="hero-content">
+
+        <h4>WELCOME TO</h4>
+
+        <h1>CITY <span>GUIDE</span></h1>
+
+        <p>
+            Discover beautiful destinations, famous temples,
+            beaches and historical places in Tamil Nadu.
+            Your journey starts here!
+        </p>
+
+        <button class="explore-btn" onclick="showCities()">
+            Let's Explore →
+        </button>
+
+    </div>
+</section>
+
+<!-- CITY SELECTION -->
+
+<section class="section" id="cities">
+
+    <h2>Explore Tamil Nadu</h2>
+
+    <p class="section-intro">
+        Select your favourite city and discover its popular attractions.
+    </p>
+
+    <div class="city-container">
+
+        <!-- CHENNAI -->
+
+        <div class="city-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80"
+                alt="Coastal beach scenery"
+                loading="lazy">
+
+            <div class="city-info">
+
+                <h3>Chennai</h3>
+
+                <p>
+                    Explore beautiful beaches, historic landmarks
+                    and famous temples.
+                </p>
+
+                <button onclick="showPlaces('chennai')">
+                    Explore Chennai →
+                </button>
+
+            </div>
+        </div>
+
+        <!-- KANCHIPURAM -->
+
+        <div class="city-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1606293926075-69a00dbfde81?auto=format&fit=crop&w=900&q=80"
+                alt="Indian temple architecture"
+                loading="lazy">
+
+            <div class="city-info">
+
+                <h3>Kanchipuram</h3>
+
+                <p>
+                    Discover ancient temples, beautiful architecture
+                    and traditional silk culture.
+                </p>
+
+                <button onclick="showPlaces('kanchipuram')">
+                    Explore Kanchipuram →
+                </button>
+
+            </div>
+        </div>
+
+        <!-- MADURAI -->
+
+        <div class="city-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=900&q=80"
+                alt="Historic Indian temple"
+                loading="lazy">
+
+            <div class="city-info">
+
+                <h3>Madurai</h3>
+
+                <p>
+                    Experience historic temples, traditional culture
+                    and magnificent architecture.
+                </p>
+
+                <button onclick="showPlaces('madurai')">
+                    Explore Madurai →
+                </button>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- TOURIST PLACES -->
+
+<section class="section" id="places">
+
+    <h2 id="city-title">Popular Places</h2>
+
+    <p class="section-intro">
+        Discover famous attractions and plan your journey.
+    </p>
+
+    <button class="back-btn" onclick="backToCities()">
+        ← Back to Cities
+    </button>
+
+    <div class="place-container" id="place-container">
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3>CITY GUIDE ✦</h3>
+
+    <p>Explore the beauty of Tamil Nadu</p>
+
+    <p>© 2026 City Guide | All Rights Reserved</p>
+
+</footer>
+
+<script>
+
+// CITY AND TOURIST PLACE INFORMATION
+
+const destinations = {
+
+    chennai: {
+
+        title: "Popular Places in Chennai",
+
+        places: [
+
+            {
+                name: "Marina Beach",
+                image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80",
+                description: "Enjoy the beautiful coastline and sunrise views."
+            },
+
+            {
+                name: "Kapaleeshwarar Temple",
+                image: "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?auto=format&fit=crop&w=900&q=80",
+                description: "Explore the famous Dravidian-style temple."
+            },
+
+            {
+                name: "Fort St. George",
+                image: "https://images.unsplash.com/photo-1595658658481-d53d3f999875?auto=format&fit=crop&w=900&q=80",
+                description: "Discover the colonial history of Chennai."
+            },
+
+            {
+                name: "Government Museum",
+                image: "https://images.unsplash.com/photo-1566127992631-137a642a90f4?auto=format&fit=crop&w=900&q=80",
+                description: "Explore art, archaeology and historical collections."
+            },
+
+            {
+                name: "Santhome Cathedral",
+                image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=900&q=80",
+                description: "Visit the historic cathedral near the coast."
+            },
+
+            {
+                name: "Elliot's Beach",
+                image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=80",
+                description: "Relax at the popular Besant Nagar beach."
+            }
+
+        ]
+    },
+
+    kanchipuram: {
+
+        title: "Popular Places in Kanchipuram",
+
+        places: [
+
+            {
+                name: "Kamakshi Amman Temple",
+                image: "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?auto=format&fit=crop&w=900&q=80",
+                description: "Famous temple dedicated to Goddess Kamakshi."
+            },
+
+            {
+                name: "Ekambareswarar Temple",
+                image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=900&q=80",
+                description: "One of the most famous Shiva temples."
+            },
+
+            {
+                name: "Kailasanathar Temple",
+                image: "https://images.unsplash.com/photo-1600100397608-f010d3b4f3e8?auto=format&fit=crop&w=900&q=80",
+                description: "Explore ancient Pallava architecture."
+            },
+
+            {
+                name: "Varadharaja Perumal Temple",
+                image: "https://images.unsplash.com/photo-1590073844006-33379778ae09?auto=format&fit=crop&w=900&q=80",
+                description: "Visit the famous Vishnu temple."
+            },
+
+            {
+                name: "Kanchi Kudil",
+                image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80",
+                description: "Experience traditional Tamil heritage."
+            },
+
+            {
+                name: "Ulagalanda Perumal Temple",
+                image: "https://images.unsplash.com/photo-1605640840605-14ac1855827b?auto=format&fit=crop&w=900&q=80",
+                description: "Discover a historic temple in Kanchipuram."
+            }
+
+        ]
+    },
+
+    madurai: {
+
+        title: "Popular Places in Madurai",
+
+        places: [
+
+            {
+                name: "Meenakshi Amman Temple",
+                image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=900&q=80",
+                description: "Discover the iconic temple and colourful towers."
+            },
+
+            {
+                name: "Thirumalai Nayakkar Palace",
+                image: "https://images.unsplash.com/photo-1600100397608-f010d3b4f3e8?auto=format&fit=crop&w=900&q=80",
+                description: "Explore the magnificent historic palace."
+            },
+
+            {
+                name: "Gandhi Memorial Museum",
+                image: "https://images.unsplash.com/photo-1566127992631-137a642a90f4?auto=format&fit=crop&w=900&q=80",
+                description: "Learn about India's freedom movement."
+            },
+
+            {
+                name: "Thiruparankundram Temple",
+                image: "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?auto=format&fit=crop&w=900&q=80",
+                description: "Visit the famous Murugan temple."
+            },
+
+            {
+                name: "Azhagar Kovil",
+                image: "https://images.unsplash.com/photo-1590073844006-33379778ae09?auto=format&fit=crop&w=900&q=80",
+                description: "Explore a beautiful temple near the hills."
+            },
+
+            {
+                name: "Mariamman Teppakulam",
+                image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=80",
+                description: "Discover the historic temple tank."
+            }
+
+        ]
+    }
+
+};
+
+
+// SHOW CITY SECTION
+
+function showCities() {
+
+    document.getElementById("cities")
+        .scrollIntoView({ behavior: "smooth" });
+
+}
+
+
+// SHOW PLACES IN SELECTED CITY
+
+function showPlaces(city) {
+
+    const data = destinations[city];
+
+    document.getElementById("city-title").innerText =
+        data.title;
+
+    const container =
+        document.getElementById("place-container");
+
+    container.innerHTML = "";
+
+    data.places.forEach(function(place) {
+
+        const mapURL =
+            "https://www.google.com/maps/dir/?api=1&destination=" +
+            encodeURIComponent(
+                place.name + ", " +
+                city + ", Tamil Nadu, India"
+            );
+
+        const card = document.createElement("div");
+
+        card.className = "place-card";
+
+        card.innerHTML = `
+
+            <img
+                src="${place.image}"
+                alt="${place.name}"
+                loading="lazy"
+                onerror="this.style.display='none'">
+
+            <div class="place-info">
+
+                <h3>${place.name}</h3>
+
+                <p>${place.description}</p>
+
+                <a href="${mapURL}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="direction-btn">
+
+                   📍 Get Directions
+
+                </a>
+
+            </div>
+
+        `;
+
+        container.appendChild(card);
+
+    });
+
+    document.getElementById("places").style.display = "block";
+
+    document.getElementById("places")
+        .scrollIntoView({ behavior: "smooth" });
+
+}
+
+
+// BACK TO CITIES
+
+function backToCities() {
+
+    document.getElementById("places").style.display = "none";
+
+    document.getElementById("cities")
+        .scrollIntoView({ behavior: "smooth" });
+
+}
+
+</script>
+
+</body>
+</html>
