@@ -380,3 +380,127 @@
 
 </body>
 </html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Guide - Gallery</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fff8f0;
+            color: #252044;
+        }
+
+        nav {
+            background: #36206d;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        header {
+            text-align: center;
+            padding: 65px 20px;
+            background: linear-gradient(135deg, #6946bd, #f36f91);
+            color: white;
+        }
+
+        header h1 {
+            font-size: 45px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            padding: 40px 7%;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px #0002;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card h2 {
+            padding: 0 15px;
+        }
+
+        .card p {
+            padding: 0 15px 15px;
+            color: #666;
+        }
+
+        @media(max-width: 700px) {
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h2>CITY GUIDE</h2>
+        <a href="index.html">Home</a>
+    </nav>
+
+    <header>
+        <h1>Explore Beautiful Places</h1>
+        <p>Discover the beauty of Tamil Nadu</p>
+    </header>
+
+    <section class="gallery">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=700"
+                 alt="Temple">
+            <h2>Chennai</h2>
+            <p>Discover beaches and historical landmarks.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1606293926075-69a00dbfde81?w=700"
+                 alt="Indian temple">
+            <h2>Kanchipuram</h2>
+            <p>Explore ancient temples and heritage.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1600100397608-f010d3b4f3e8?w=700"
+                 alt="Indian architecture">
+            <h2>Madurai</h2>
+            <p>Experience traditional Tamil culture.</p>
+        </div>
+
+    </section>
+
+</body>
+</html>
+
