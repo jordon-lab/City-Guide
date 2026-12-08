@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome to City-Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213d;--ivory:#faf6ec;--gold:#b8893b;--gold-d:#8f6a2a;--text:#2b2b2b;--card:#fffdf7;--line:#e6dcc4}
+*{box-sizing:border-box;margin:0}
+body{font-family:Lato,Arial,sans-serif;background:var(--ivory);color:var(--text);line-height:1.65}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;color:var(--ink);line-height:1.15}
+.view{display:none;min-height:100vh}.view.on{display:block}
+.btn{display:inline-block;border:1.5px solid var(--gold);background:var(--gold);color:#fff;padding:.8rem 2.2rem;font:700 1rem Lato,sans-serif;border-radius:2px;cursor:pointer;text-decoration:none;transition:background .2s}
+.btn:hover{background:var(--gold-d)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+/* front page */
+#home{background:linear-gradient(rgba(20,33,61,.82),rgba(20,33,61,.9)),url(images/hero.jpg) center/cover var(--ink);color:#fff;text-align:center}
+#home.on{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem}
+#home h1{color:#fff;font-size:clamp(2.8rem,9vw,6rem);font-weight:600;letter-spacing:.02em}
+#home p{max-width:34rem;margin:1.2rem 0 2.4rem;color:#e8dfc6;font-size:1.15rem}
+.rule{width:80px;height:2px;background:var(--gold);margin:1.4rem auto 0}
+/* pages */
+header.bar{display:flex;align-items:center;gap:1rem;padding:1rem 1.5rem;background:var(--ink);color:#fff}
+header.bar h2{color:#fff;font-size:1.5rem;margin-right:auto}
+header.bar button{background:none;border:1px solid #ffffff66;color:#fff;padding:.4rem 1rem;border-radius:2px;cursor:pointer;font:inherit}
+header.bar button:hover{border-color:var(--gold);color:var(--gold)}
+main{max-width:1100px;margin:0 auto;padding:2.5rem 1.2rem 4rem}
+main>h2{font-size:clamp(2rem,5vw,3rem)}
+.sub{margin:.4rem 0 2rem;color:#666}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.6rem}
+.card{background:var(--card);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column}
+.pic{aspect-ratio:4/3;background:linear-gradient(135deg,var(--ink),var(--gold));position:relative}
+.pic img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
+.card .body{padding:1.2rem 1.3rem 1.5rem;display:flex;flex-direction:column;gap:.7rem;flex:1}
+.card h3{font-size:1.7rem}
+.card .btn{align-self:flex-start;margin-top:auto}
+.card.place{cursor:pointer;transition:transform .2s,box-shadow .2s}
+.card.place:hover{transform:translateY(-3px);box-shadow:0 8px 20px #14213d22}
+.card.place .body{padding:1rem 1.2rem}
+.card.place h3{font-size:1.4rem}
+/* place detail */
+.detail{display:grid;gap:2rem;grid-template-columns:1fr}
+@media(min-width:800px){.detail{grid-template-columns:1.1fr 1fr}}
+.detail .pic{aspect-ratio:4/3}
+.detail p{margin:1rem 0}
+.review{border-left:3px solid var(--gold);background:var(--card);padding:1rem 1.2rem;margin:1.2rem 0 1.6rem}
+.review b{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.3rem;color:var(--ink)}
+footer{text-align:center;padding:1.5rem;color:#777;font-size:.9rem}
+</style>
+</head>
+<body>
+
+<section id="home" class="view on">
+  <h1>Welcome to City-Guide</h1>
+  <div class="rule"></div>
+  <p>Discover the temples, beaches and heritage of Tamil Nadu's most loved cities.</p>
+  <button class="btn" onclick="show('cities')">Open</button>
+</section>
+
+<section id="cities" class="view">
+  <header class="bar"><h2>City-Guide</h2><button onclick="show('home')">Home</button></header>
+  <main>
+    <h2>Choose a city</h2>
+    <p class="sub">Pick a city to see its top six places.</p>
+    <div class="grid" id="cityGrid"></div>
+  </main>
+</section>
+
+<section id="places" class="view">
+  <header class="bar"><h2>City-Guide</h2><button onclick="show('cities')">Back to cities</button></header>
+  <main>
+    <h2 id="placesTitle"></h2>
+    <p class="sub">Select a place to read more.</p>
+    <div class="grid" id="placeGrid"></div>
+  </main>
+</section>
+
+<section id="place" class="view">
+  <header class="bar"><h2>City-Guide</h2><button id="backPlaces">Back to places</button></header>
+  <main>
+    <div class="detail">
+      <div class="pic" id="dPic"></div>
+      <div>
+        <h2 id="dName"></h2>
+        <p id="dPara"></p>
+        <div class="review"><b>What makes it special</b><p id="dSpecial" style="margin:.4rem 0 0"></p></div>
+        <a class="btn" id="dDir" target="_blank" rel="noopener">Get directions</a>
+      </div>
+    </div>
+  </main>
+</section>
+
+<footer>City-Guide, version 1</footer>
+
+<script>
+/* Images: put files in the images/ folder. Names are listed below (slug of each name + .jpg). Missing images fall back to a colour block. */
+const CITIES = [
+ {name:"Chennai", tag:"The gateway of the south, with a long coastline and a living temple culture.", places:[
+  ["Marina Beach","One of the longest urban beaches in the world, stretching along the Bay of Bengal. Evenings bring families, kite sellers and snack stalls.","The sunrise walk and the evening sea breeze, with local sundal and bajji."],
+  ["Kapaleeshwarar Temple","A Dravidian temple in Mylapore, dedicated to Lord Shiva, with a tall colourful gopuram covered in sculpted figures.","The detailed gopuram carvings and the lively festival season in Mylapore."],
+  ["Fort St. George","Built in 1644 by the British East India Company, this was the first English fortress in India and now holds a museum.","The oldest surviving Anglican church in India sits inside its walls."],
+  ["San Thome Basilica","A neo-Gothic church built over the tomb believed to be that of St. Thomas the Apostle, close to the sea.","A calm, beautiful interior and a small museum about the church's history."],
+  ["Government Museum","One of India's oldest museums, with bronze sculptures, archaeology, natural history and art galleries.","The Chola bronze gallery is considered among the finest in the world."],
+  ["Valluvar Kottam","A monument to the poet-saint Thiruvalluvar, built in the shape of a temple chariot with a huge auditorium.","All 1,330 Thirukkural couplets are carved on its granite pillars."]]},
+ {name:"Kanchipuram", tag:"The city of a thousand temples and world-famous silk sarees.", places:[
+  ["Kailasanathar Temple","An 8th century Pallava temple built in sandstone, the oldest standing temple in Kanchipuram.","Its early Dravidian style and hundreds of sculpted shrines make it a photographer's favourite."],
+  ["Ekambareswarar Temple","A vast Shiva temple with one of the tallest gopurams in South India and a 1,000-pillared hall.","The ancient mango tree in the courtyard is said to be around 3,500 years old."],
+  ["Kamakshi Amman Temple","A major Shakti shrine dedicated to Goddess Kamakshi, with a golden-roofed sanctum and a peaceful tank.","One of the most important Shakti Peethams, loved for its calm and devotion."],
+  ["Varadharaja Perumal Temple","A grand Vishnu temple with intricate stone carvings and a famous hall of 100 carved pillars.","The stone chain carved from a single block of rock amazes every visitor."],
+  ["Vaikunta Perumal Temple","A Pallava-era Vishnu temple known for its tiered sanctum and detailed wall panels showing Pallava history.","The corridors carry carved stories of the Pallava dynasty."],
+  ["Kumarakottam Temple","A Murugan temple between the Ekambareswarar and Kamakshi temples, central to Kanchipuram's devotional life.","Famous for the Kanda Puranam, composed here by the poet Kachiyappa Sivachariyar."]]},
+ {name:"Madurai", tag:"One of the oldest living cities in the world, alive day and night.", places:[
+  ["Meenakshi Amman Temple","A massive temple complex with 14 colourful gopurams, thousands of sculptures and a Hall of a Thousand Pillars.","The evening ceremony when the deity is carried to rest is unforgettable."],
+  ["Thirumalai Nayakkar Mahal","A 17th century palace combining Dravidian and Islamic styles, with giant pillars and a grand courtyard.","The evening light and sound show tells the story of Madurai's history."],
+  ["Gandhi Memorial Museum","Housed in the old Rani Mangammal palace, it tells India's freedom struggle through documents and photographs.","It displays the blood-stained cloth Gandhi wore when he was assassinated."],
+  ["Alagar Koil","A hilltop Vishnu temple about 20 km from the city, surrounded by forest and quiet paths.","A refreshing break from the city, and central to the famous Chithirai festival."],
+  ["Vandiyur Mariamman Teppakulam","One of the largest temple tanks in India, with a central pavilion and tree-lined walkways.","It lights up with thousands of lamps during the Float Festival."],
+  ["Koodal Azhagar Temple","An ancient Vishnu temple in the heart of Madurai, with a tall tiered tower and a unique triple-posture sanctum.","Vishnu is seen sitting, standing and reclining in three levels of the same shrine."]]}
+];
+
+const $ = id => document.getElementById(id);
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const pic = (name, alt) => `<div class="pic"><img src="images/${slug(name)}.jpg" alt="${alt}" loading="lazy" onerror="this.remove()"></div>`;
+
+function show(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));
+  window.scrollTo(0,0);
+}
+
+CITIES.forEach((c,i)=>{
+  $('cityGrid').insertAdjacentHTML('beforeend',
+   `<article class="card">${pic(c.name,c.name+' city')}<div class="body"><h3>${c.name}</h3><p>${c.tag}</p><button class="btn" onclick="openCity(${i})">Explore</button></div></article>`);
+});
+
+function openCity(i){
+  const c = CITIES[i];
+  $('placesTitle').textContent = 'Top six places in ' + c.name;
+  $('placeGrid').innerHTML = c.places.map((p,j)=>
+   `<article class="card place" tabindex="0" role="button" onclick="openPlace(${i},${j})" onkeydown="if(event.key==='Enter')openPlace(${i},${j})">${pic(p[0],p[0])}<div class="body"><h3>${p[0]}</h3></div></article>`).join('');
+  show('places');
+}
+
+function openPlace(i,j){
+  const c = CITIES[i], p = c.places[j];
+  $('dPic').innerHTML = `<img src="images/${slug(p[0])}.jpg" alt="${p[0]}" style="width:100%;height:100%;object-fit:cover" onerror="this.remove()">`;
+  $('dName').textContent = p[0];
+  $('dPara').textContent = p[1];
+  $('dSpecial').textContent = p[2];
+  $('dDir').href = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(p[0] + ', ' + c.name);
+  $('backPlaces').onclick = () => show('places');
+  show('place');
+}
+</script>
+</body>
+</html>
